@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Medicine</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="topbar">
+        <span class="brand">MedStore</span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-secondary btn-sm">Log out</button>
+        </form>
+    </header>
+
+    <main class="container" style="max-width: 460px;">
+        <section class="card">
+            <h2>Edit medicine</h2>
+            <form th:action="@{/medicines/{id}/edit(id=${medicineId})}" th:object="${medicineRequest}" method="post">
+                <div class="field">
+                    <label for="name">Medicine name</label>
+                    <input type="text" id="name" th:field="*{name}" placeholder="Medicine name">
+                    <div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="quantity">Available stock</label>
+                    <input type="number" id="quantity" th:field="*{quantity}" placeholder="Available stock" min="0">
+                    <div class="field-error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn">Save changes</button>
+                    <a class="btn btn-secondary" th:href="@{/medicines}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
